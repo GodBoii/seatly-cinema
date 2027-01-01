@@ -603,8 +603,7 @@ function Booking({ page, type, done, initialSection }) {
       }
     >
       <div className="toolbar">
-        <h2>{serviceTitle(slot)}</h2>
-        <span>{venueLabel(slot)}</span>
+        <h2>{venueLabel(slot)}</h2>
       </div>
       <div className="work">
         <section
