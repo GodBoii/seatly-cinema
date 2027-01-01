@@ -1,0 +1,708 @@
+body {
+  margin: 0;
+}
+.routePage {
+  width: min(var(--page), 620px);
+  margin: clamp(30px, 6vh, 72px) auto 60px;
+  animation: reveal 0.22s ease-out;
+}
+.pageHeading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 32px;
+}
+.pageHeading h1 {
+  font-size: clamp(34px, 4.4vw, 66px);
+}
+.routePage p {
+  line-height: 1.55;
+  margin: 14px 0 20px;
+}
+.routePage h3 {
+  margin: 18px 0 6px;
+}
+.routePage aside {
+  padding: 0;
+  box-shadow: none;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+.routePage .primary {
+  min-height: 48px;
+}
+.fleetPage {
+  width: var(--page);
+}
+.fleetPage > .services {
+  grid-template-columns: repeat(auto-fit, minmax(min(310px, 100%), 1fr));
+  gap: 22px;
+}
+.fleetPage .services button {
+  border-radius: 18px;
+}
+.fleetPage .servicePhoto {
+  width: 100%;
+  object-fit: cover;
+  background: none;
+  height: auto;
+  aspect-ratio: 1.5;
+}
+.fleetPage .services button div {
+  padding: 22px;
+  gap: 7px;
+}
+.fleetPage .services b {
+  font-size: clamp(23px, 2.35vw, 36px);
+}
+.fleetPage .services button svg {
+  margin-right: 24px;
+}
+.fleetPage .services button span:first-child:not(.servicePhoto) {
+  font-weight: 800;
+  color: var(--action);
+}
+.fleetPage .services button strong {
+  margin-top: 9px;
+}
+.busPicker {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  column-gap: clamp(22px, 4vw, 70px);
+  align-items: start;
+}
+.busPicker > .services {
+  grid-column: 1;
+  grid-row: 1/7;
+  margin: 0;
+}
+.busPicker > .services .privateChoice {
+  grid-template-columns: 1fr auto;
+}
+.busPicker .privateChoice img {
+  grid-column: 1/-1;
+  aspect-ratio: 1.45;
+}
+.busPicker .fleetHeading {
+  margin-top: 0;
+}
+.busPicker .fleetTrack img {
+  height: auto;
+  aspect-ratio: 1.88;
+}
+.busPicker > :not(.services) {
+  grid-column: 2;
+  min-width: 0;
+}
+
+.booking {
+  width: 100%;
+  margin: 0;
+  animation: none;
+}
+.booking:not(.scenePage) > .work,
+.booking:not(.scenePage) > .toolbar {
+  display: none;
+}
+body:has(.scenePage) {
+  overflow: hidden;
+  background: #080e19;
+}
+.sceneHeader {
+  position: absolute;
+  inset: 0 0 auto;
+  width: 100%;
+  height: 76px;
+  margin: 0;
+  z-index: 3;
+  padding: 0 2vw;
+  color: white;
+  border: none;
+  pointer-events: none;
+}
+.sceneHeader > * {
+  pointer-events: auto;
+}
+.sceneHeader .brand {
+  font-size: 27px;
+}
+.sceneHeader .brand img {
+  width: 32px;
+}
+.sceneHeader .wallet {
+  background: transparent;
+  padding: 0;
+}
+.sceneHeader nav {
+  gap: 22px;
+}
+.sceneHeader button {
+  color: white;
+  text-shadow: 0 2px 10px #0008;
+}
+.sceneHeader .wallet b {
+  color: #122f30;
+}
+.scenePage {
+  --edge: clamp(16px, 2vw, 36px);
+  color: white;
+}
+.scenePage .work {
+  display: block;
+  position: relative;
+  height: 100dvh;
+}
+.scenePage .viewer {
+  height: 100%;
+  min-height: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: radial-gradient(ellipse at center, #273445, #070c15 77%);
+}
+.scenePage .viewer:not(.full)::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    #050b16cf,
+    transparent 18%,
+    transparent 74%,
+    #030914ef
+  );
+}
+.scenePage .toolbar {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  height: 76px;
+  z-index: 4;
+  gap: 12px;
+  max-width: calc(100vw - 522px);
+  width: max-content;
+  color: white;
+  margin: 0;
+  white-space: nowrap;
+}
+.scenePage .toolbar h2 {
+  font:
+    750 16px "Manrope Variable",
+    sans-serif;
+  letter-spacing: -0.025em;
+}
+.scenePage .toolbar span {
+  color: #e6eaf0;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.scenePage .toolbar .round,
+.scenePage .change {
+  background: #111c2c88;
+  border: 1px solid #ffffff4a;
+  color: white;
+  border-radius: 30px;
+}
+.scenePage .toolbar .round {
+  width: 36px;
+  height: 36px;
+}
+.scenePage .toolbar svg {
+  width: 18px;
+}
+.scenePage .change {
+  padding: 8px 13px;
+  font-size: 12px;
+}
+.scenePage .tools {
+  top: 82px;
+  left: var(--edge);
+  right: var(--edge);
+  gap: 10px;
+}
+.scenePage .tools .round {
+  margin-left: auto;
+}
+.scenePage .exterior {
+  top: 138px;
+  left: var(--edge);
+  z-index: 1;
+}
+.scenePage .zoom {
+  right: var(--edge);
+}
+.scenePage .map {
+  inset: 144px 0 157px;
+  z-index: 1;
+}
+.scenePage .detail,
+.scenePage .hint {
+  bottom: 96px;
+}
+.scenePage .compare {
+  bottom: 170px;
+  z-index: 1;
+}
+.scenePage .hint {
+  background: none;
+  border: 0;
+  box-shadow: none;
+  backdrop-filter: none;
+  text-shadow: 0 2px 5px black;
+  bottom: 78px;
+  color: #ffffffe0;
+}
+.journeyBar {
+  position: absolute;
+  inset: auto var(--edge) max(env(safe-area-inset-bottom), 19px);
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.journeyLink {
+  display: grid;
+  justify-items: start;
+  text-align: left;
+  gap: 3px;
+  margin-right: auto;
+}
+.journeyLink b {
+  font: 620 clamp(20px, 2.2vw, 35px)/1.1 var(--display);
+  letter-spacing: -0.04em;
+}
+.journeyLink span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 13px;
+  color: #e8ebef;
+}
+.standSwitch {
+  display: flex;
+  gap: 6px;
+}
+.standSwitch button,
+.fastPick,
+.bookingAction {
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 12px;
+  font-size: 14px;
+}
+.standSwitch button {
+  padding: 0 11px;
+  min-height: 36px;
+  font-size: 13px;
+}
+.standSwitch button[aria-pressed="true"],
+.fastPick {
+  background: #142236c9;
+  border: 1px solid #ffffff52;
+}
+.standSwitch button[aria-pressed="true"] {
+  background: white;
+  color: #112136;
+}
+.bookingAction {
+  background: #ffd183;
+  color: #1c1d21;
+  gap: 18px;
+}
+.bookingAction:hover {
+  background: #ffe0a6;
+}
+.scenePage .change:hover,
+.scenePage .toolbar .round:hover,
+.fastPick:hover,
+.standSwitch button:hover {
+  background: white;
+  color: #122f30;
+}
+.sceneError {
+  position: absolute;
+  top: 138px;
+  right: var(--edge);
+  padding: 10px;
+  background: #fff8ee;
+  max-width: 50%;
+  border-radius: 8px;
+}
+body:has(.cleanView) .sceneHeader,
+.cleanView .toolbar,
+.cleanView .journeyBar {
+  display: none;
+}
+.cleanView .tools {
+  top: 16px;
+}
+.cleanView .exterior {
+  top: 72px;
+}
+.cleanView .hint,
+.cleanView .detail {
+  bottom: 18px;
+}
+.cleanView .compare {
+  bottom: 94px;
+}
+.cleanView .map {
+  inset: 76px 0 90px;
+}
+@media (max-width: 1100px) {
+  .scenePage .toolbar span {
+    display: none;
+  }
+  .sceneHeader .helpButton span {
+    display: none;
+  }
+  .scenePage .toolbar {
+    max-width: calc(100vw - 375px);
+  }
+}
+@media (max-width: 860px) {
+  .busPicker {
+    display: block;
+  }
+  .fleetPage:has(.busPicker) {
+    max-width: 580px;
+  }
+  .busPicker > .services .privateChoice {
+    grid-template-columns: 32% 1fr auto;
+  }
+  .busPicker .privateChoice img {
+    grid-column: auto;
+    aspect-ratio: auto;
+  }
+  .busPicker .fleetHeading {
+    margin-top: 22px;
+  }
+  .busPicker .services button div {
+    padding: 12px;
+    gap: 3px;
+  }
+  .busPicker .services .privateChoice b {
+    font-size: 20px;
+  }
+  .sceneHeader {
+    height: 62px;
+    padding: 0 15px;
+  }
+  .sceneHeader nav {
+    gap: 10px;
+  }
+  .sceneHeader .brand {
+    font-size: 23px;
+  }
+  .sceneHeader .brand img {
+    width: 29px;
+  }
+  .scenePage .toolbar {
+    height: 50px;
+    top: 58px;
+    left: 14px;
+    right: 14px;
+    transform: none;
+    max-width: none;
+    width: auto;
+    flex-wrap: nowrap;
+  }
+  .scenePage .toolbar h2 {
+    font-size: 16px;
+  }
+  .scenePage .toolbar .change {
+    margin-left: auto;
+  }
+  .scenePage:not(.cleanView) .tools {
+    top: 115px;
+  }
+  .scenePage:not(.cleanView) .exterior {
+    top: 166px;
+  }
+  .scenePage:not(.cleanView) .viewer::after {
+    background: linear-gradient(
+      #030917da,
+      transparent 28%,
+      transparent 63%,
+      #030917f7
+    );
+  }
+  .journeyBar {
+    gap: 9px;
+    bottom: max(14px, env(safe-area-inset-bottom));
+    flex-wrap: wrap;
+  }
+  .journeyLink {
+    flex: 1;
+    min-width: 0;
+  }
+  .journeyLink b {
+    font-size: 19px;
+  }
+  .journeyLink span {
+    font-size: 11px;
+  }
+  .fastPick,
+  .bookingAction {
+    padding: 0 11px;
+    gap: 6px;
+    font-size: 12px;
+  }
+  .standSwitch {
+    order: -1;
+    width: 100%;
+    justify-content: center;
+    gap: 14px;
+  }
+  .scenePage:not(.cleanView) .map {
+    inset: 170px 0 178px;
+  }
+  .scenePage:not(.cleanView):has(.standSwitch) .detail {
+    bottom: 133px;
+  }
+  .scenePage:not(.cleanView):has(.standSwitch) .compare {
+    bottom: 206px;
+  }
+  .scenePage:not(.cleanView):has(.standSwitch) .hint {
+    bottom: 112px;
+  }
+  .scenePage .detail {
+    max-width: 96vw;
+    gap: 8px;
+  }
+  .scenePage .detail .primary {
+    font-size: 12px;
+  }
+  .sceneError {
+    top: 215px;
+  }
+}
+@media (max-width: 560px) {
+  .journeyBar {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px;
+  }
+  .journeyLink {
+    max-width: 100%;
+  }
+  .fastPick {
+    position: absolute;
+    right: 0;
+    bottom: 60px;
+    min-height: 36px;
+  }
+  .journeyBar:has(.standSwitch) .fastPick {
+    bottom: 107px;
+  }
+  .standSwitch {
+    grid-column: 1/-1;
+    gap: 5px;
+  }
+  .scenePage:not(.cleanView):has(.fastPick) .hint {
+    bottom: 105px;
+  }
+  .scenePage:not(.cleanView):has(.standSwitch):has(.fastPick) .hint {
+    bottom: 152px;
+  }
+  .journeyBar:has(.standSwitch) {
+    row-gap: 12px;
+  }
+  .scenePage:has(.detail) .fastPick {
+    display: none;
+  }
+  .scenePage .hint {
+    font-size: 10px;
+  }
+  .scenePage .tools {
+    gap: 5px;
+  }
+  .scenePage .tools .switch button {
+    padding: 0 6px;
+  }
+  .pageHeading {
+    margin-bottom: 23px;
+    gap: 12px;
+  }
+  .routePage {
+    margin-top: 28px;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .sceneHeader {
+    height: 46px;
+  }
+  .sceneHeader .brand {
+    font-size: 22px;
+  }
+  .scenePage .toolbar {
+    top: 0;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    height: 46px;
+    width: max-content;
+  }
+  .scenePage:not(.cleanView) .tools {
+    top: 51px;
+  }
+  .scenePage:not(.cleanView) .exterior {
+    top: 102px;
+  }
+  .scenePage .hint {
+    display: none;
+  }
+  .journeyBar {
+    flex-wrap: nowrap;
+    bottom: 8px;
+  }
+  .standSwitch {
+    order: 0;
+    width: auto;
+    gap: 0;
+  }
+  .scenePage:not(.cleanView) .detail {
+    bottom: 61px;
+  }
+  .scenePage:not(.cleanView) .compare {
+    bottom: 126px;
+  }
+  .scenePage:not(.cleanView) .map {
+    inset: 102px 0 118px;
+  }
+}
+@media print {
+  header,
+  .pageHeading,
+  .actions,
+  .pass:not(.printing) {
+    display: none !important;
+  }
+  .routePage {
+    margin: 0;
+    width: 100%;
+  }
+}
+@media (max-width: 1100px) {
+  .scenePage .toolbar:has(.change) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-rows: 1fr 1fr;
+    row-gap: 0;
+  }
+  .scenePage .toolbar:has(.change) h2 {
+    grid-area: 1/1;
+    align-self: end;
+    font-size: 11px;
+    font-weight: 600;
+    color: #e2e7ee;
+    text-shadow: 0 1px 3px #1118;
+  }
+  .scenePage .toolbar:has(.change) .round {
+    grid-area: 1/1/3/2;
+  }
+  .scenePage .toolbar:has(.change) .change {
+    grid-area: 1/2/3/3;
+  }
+  .scenePage .toolbar:has(.change) span {
+    grid-area: 2/1;
+    align-self: start;
+    display: block;
+    order: 0;
+    width: auto;
+    padding: 0;
+    margin: 0;
+    font-size: 14px;
+    font-weight: 750;
+    color: white;
+  }
+}
+@media (max-width: 560px) {
+  .scenePage .toolbar:has(.change) span {
+    font-size: 13px;
+  }
+  .scenePage:not(.cleanView):has(.standSwitch) .map {
+    bottom: 216px;
+  }
+  .scenePage:not(.cleanView):has(.standSwitch):has(.detail) .map {
+    bottom: 250px;
+  }
+}
+@media (max-height: 560px) and (orientation: landscape) {
+  .scenePage .toolbar:has(.change) span {
+    max-width: 125px;
+  }
+}
+@media (max-width: 760px) and (orientation: portrait) {
+  .scenePage .zoom {
+    display: flex;
+    top: 165px;
+    right: var(--edge);
+    padding: 2px;
+  }
+  .scenePage .zoom button {
+    height: 32px;
+    width: 32px;
+  }
+  .scenePage.cleanView .zoom {
+    top: 70px;
+  }
+  .scenePage .exterior {
+    height: 38px;
+  }
+  .scenePage:not(.cleanView) .detail {
+    bottom: 86px;
+  }
+  .scenePage:not(.cleanView):has(.standSwitch) .detail {
+    bottom: 132px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .routePage {
+    animation: none;
+  }
+}
+
+.tools .cinemaLevel {
+  width: auto;
+  max-width: 40vw;
+  height: 45px;
+  padding: 0 9px;
+  background: #0a1428ed;
+  color: white;
+  border: 1px solid #ffffff45;
+  border-radius: 11px;
+  font:
+    700 13px "Manrope Variable",
+    sans-serif;
+  cursor: pointer;
+}
+.map .boxMap {
+  grid-template-columns: repeat(2, 84px);
+  column-gap: clamp(42px, 16vw, 170px);
+  font-size: 13px;
+}
+.boxMap button {
+  height: 36px;
+}
+.boxMap button:nth-of-type(2n + 3) {
+  margin-top: 6px;
+}
+.scenePage:has(.cinemaLevel) .zoom {
+  top: auto;
+  transform: none;
+  bottom: 112px;
+}
+@media (max-width: 560px) {
+  .scenePage:has(.cinemaLevel):has(.detail) .zoom {
+    top: 165px;
+    bottom: auto;
+  }
+  .tools .cinemaLevel {
+    padding: 0 3px;
+    font-size: 12px;
+    min-width: 0;
+  }
+}
